@@ -4,11 +4,13 @@ public class Barril : MonoBehaviour
 {
     [Header("Configurações da Explosão")]
     public float radius = 5.0f;
-    public float forçaExplosao = 500.0f; // Intensidade do empurrão
+    public float forcaExplosao = 500.0f;
     public int danoExplosao = 50;
 
     [Header("Efeitos Visuais")]
     public GameObject explosionPrefab;
+
+    private bool jaExplodiu = false; // evita explodir duas vezes
 
     public void TakeDamage()
     {
@@ -17,36 +19,35 @@ public class Barril : MonoBehaviour
 
     private void Explode()
     {
-        // 1. Instancia o efeito visual
+        // Se já explodiu, ignora
+        if (jaExplodiu) return;
+        jaExplodiu = true;
+
+        // 1. Efeito visual
         if (explosionPrefab != null)
         {
-            Instantiate(explosionPrefab, transform.position, transform.rotation);
+            GameObject efeito = Instantiate(explosionPrefab, transform.position, transform.rotation);
+            Destroy(efeito, 0.333f);
         }
 
-        // 2. Encontra todos os objetos no raio da explosão
+        // 2. Objetos na área
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, radius);
 
         foreach (Collider2D hit in colliders)
         {
-            // Evita que o barril empurre a si mesmo antes de ser destruído
             if (hit.gameObject == gameObject) continue;
 
-            // --- APLICA A FORÇA FÍSICA (2D) ---
+            // --- FORÇA FÍSICA ---
             Rigidbody2D rb = hit.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
-                // Calcula a direção da explosão até o objeto
                 Vector2 direcao = hit.transform.position - transform.position;
-
-                // Quanto mais distante, menor o impacto da força
                 float distancia = direcao.magnitude;
-                float taxaForca = 1f - Mathf.Clamp01(distancia / radius);
-
-                // Aplica o empurrão (Impulse é ideal para explosões instantâneas)
-                rb.AddForce(direcao.normalized * forçaExplosao * taxaForca, ForceMode2D.Impulse);
+                float taxaForca = 1 - Mathf.Clamp01(distancia / radius);
+                rb.AddForce(direcao.normalized * forcaExplosao * taxaForca, ForceMode2D.Impulse);
             }
 
-            // --- APLICA O DANO ---
+            // --- DANO ---
             Inimigo inimigo = hit.GetComponent<Inimigo>();
             if (inimigo != null)
             {
@@ -57,6 +58,13 @@ public class Barril : MonoBehaviour
             if (jogador != null)
             {
                 jogador.ReceberDano(danoExplosao);
+            }
+
+            // --- OUTROS BARRIS ---
+            Barril outroBarril = hit.GetComponent<Barril>();
+            if (outroBarril != null)
+            {
+                outroBarril.TakeDamage();
             }
         }
 

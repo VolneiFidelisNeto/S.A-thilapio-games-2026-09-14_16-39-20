@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 1380893814698727490}
   - component: {fileID: 8412471346646086189}
   - component: {fileID: 564286935941976970}
+  - component: {fileID: 2595214728291649824}
   - component: {fileID: 924511676559814997}
-  - component: {fileID: 1910971829784594776}
   m_Layer: 0
   m_Name: m4_0 1
   m_TagString: Untagged
@@ -141,6 +141,31 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.72, y: 1.57}
   m_EdgeRadius: 0
+--- !u!114 &2595214728291649824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4440276968318235439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d55787cf7131084a9fa993ee75f9c10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RifleWeapon
+  firePoint: {fileID: 0}
+  bulletPrefab: {fileID: 0}
+  ammoText: {fileID: 0}
+  weaponVisual: {fileID: 0}
+  shootSound: {fileID: 0}
+  emptySound: {fileID: 0}
+  maxAmmo: 120
+  currentAmmo: 0
+  bulletSpeed: 22
+  bulletLifetime: 2
+  fireRate: 0.1
+  spreadAngle: 4
+  automatic: 1
 --- !u!114 &924511676559814997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,18 +181,6 @@ MonoBehaviour:
   weaponName: m4
   weaponPrefab: {fileID: 4440276968318235439}
   promptObject: {fileID: 0}
---- !u!114 &1910971829784594776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4440276968318235439}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c73a3c9983065246820890d27be7b84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Weapon
 --- !u!1 &7107965717016528941
 GameObject:
   m_ObjectHideFlags: 0
