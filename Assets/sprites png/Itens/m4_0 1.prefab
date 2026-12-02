@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RifleWeapon
   firePoint: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 6886697456163244496, guid: 414f45c04a3d8854682a22e858ef2177, type: 3}
   ammoText: {fileID: 0}
   weaponVisual: {fileID: 0}
   shootSound: {fileID: 0}

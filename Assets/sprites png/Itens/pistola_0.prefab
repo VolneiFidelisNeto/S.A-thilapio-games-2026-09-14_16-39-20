@@ -154,10 +154,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PistolWeapon
   firePoint: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 3111296550395446313, guid: 4cb9418d4bcd847408e828297be6ad28, type: 3}
   ammoText: {fileID: 0}
-  weaponVisual: {fileID: 0}
-  shootSound: {fileID: 0}
+  weaponVisual: {fileID: 8861530300381278976}
+  shootSound: {fileID: 8300000, guid: 4534b99ae1164664798d568b3719ebfc, type: 3}
   emptySound: {fileID: 0}
   maxAmmo: 64
   currentAmmo: 0
