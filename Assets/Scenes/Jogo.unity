@@ -3764,7 +3764,7 @@ MonoBehaviour:
   spawnRadius: 0
   spawnInterval: 3
   initialDelay: 1
-  maxAlive: 7
+  maxAlive: 1
   totalToSpawn: 7000
   spawnOnStart: 1
 --- !u!4 &1039856163
